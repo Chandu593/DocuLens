@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: doculens-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build --workspace apps/api
+    startCommand: npm run start --workspace apps/api
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.17.1
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: WEB_ORIGIN
+        sync: false
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
