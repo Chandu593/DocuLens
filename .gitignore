@@ -1,0 +1,16 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.next/
+dist/
+data/
+*.log
+.DS_Store
+
+*.tsbuildinfo
+.cache/
+.npm/
+uploads/
+
+AGENTS.md
